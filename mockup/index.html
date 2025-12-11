@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe/Mockup - Employee Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .wireframe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .wireframe-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .wireframe-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .wireframe-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .wireframe-card h3 {
+            font-size: 20px;
+            color: #374151;
+            margin-bottom: 12px;
+        }
+
+        .wireframe-card p {
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .wireframe-card .features {
+            list-style: none;
+            margin-bottom: 16px;
+        }
+
+        .wireframe-card .features li {
+            color: #6b7280;
+            font-size: 14px;
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .wireframe-card .features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .btn-view {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        .btn-view:hover {
+            opacity: 0.9;
+        }
+
+        .info-section {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 24px;
+        }
+
+        .info-section h2 {
+            color: #374151;
+            margin-bottom: 16px;
+            font-size: 24px;
+        }
+
+        .info-section p {
+            color: #6b7280;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .info-section ul {
+            color: #6b7280;
+            line-height: 1.8;
+            margin-left: 24px;
+            margin-bottom: 12px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .tech-badge {
+            padding: 8px 16px;
+            background: #f3f4f6;
+            border-radius: 6px;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Wireframe/Mockup</h1>
+            <p>Employee Management System - Interactive Prototypes</p>
+        </div>
+
+        <div class="info-section">
+            <h2>📖 About This Wireframe/Mockup</h2>
+            <p>
+                This is an interactive wireframe/mockup for the Employee Management System backend API.
+                These prototypes demonstrate the user interface and user experience for all major features
+                of the application.
+            </p>
+            <p>
+                <strong>Note:</strong> These are visual mockups only. They demonstrate the UI/UX flow
+                and interface design. The actual functionality is implemented in the backend API (Node.js + PostgreSQL).
+            </p>
+        </div>
+
+        <h2 style="color: white; margin-bottom: 24px; text-align: center;">🖼️ Wireframe Screens</h2>
+
+        <div class="wireframe-grid">
+            <!-- Screen 1: Login -->
+            <div class="wireframe-card" onclick="window.location.href='01-login.html'">
+                <div class="wireframe-number">1</div>
+                <h3>🔐 Login Page</h3>
+                <p>User authentication dengan username dan password</p>
+                <ul class="features">
+                    <li>Username & password input</li>
+                    <li>Demo users information</li>
+                    <li>Automatic role detection</li>
+                    <li>Redirect logic</li>
+                </ul>
+                <a href="01-login.html" class="btn-view">View Mockup →</a>
+            </div>
+
+            <!-- Screen 2: Role Selection -->
+            <div class="wireframe-card" onclick="window.location.href='02-role-selection.html'">
+                <div class="wireframe-number">2</div>
+                <h3>👥 Role Selection</h3>
+                <p>Pemilihan role untuk karyawan dengan jabatan ganda</p>
+                <ul class="features">
+                    <li>Display available roles</li>
+                    <li>Role selection UI</li>
+                    <li>User information display</li>
+                    <li>Continue to dashboard</li>
+                </ul>
+                <a href="02-role-selection.html" class="btn-view">View Mockup →</a>
+            </div>
+
+            <!-- Screen 3: Dashboard -->
+            <div class="wireframe-card" onclick="window.location.href='03-dashboard.html'">
+                <div class="wireframe-number">3</div>
+                <h3>🏠 Dashboard</h3>
+                <p>Main dashboard dengan hierarchical menu sidebar</p>
+                <ul class="features">
+                    <li>Hierarchical menu navigation</li>
+                    <li>User badge & info</li>
+                    <li>Dashboard statistics</li>
+                    <li>Collapsible menu items</li>
+                </ul>
+                <a href="03-dashboard.html" class="btn-view">View Mockup →</a>
+            </div>
+
+            <!-- Screen 4: Menu Management -->
+            <div class="wireframe-card" onclick="window.location.href='04-menu-management.html'">
+                <div class="wireframe-number">4</div>
+                <h3>⚙️ Menu Management</h3>
+                <p>CRUD management untuk hierarchical menu</p>
+                <ul class="features">
+                    <li>Menu list dengan hierarchy</li>
+                    <li>Add/Edit/Delete menu</li>
+                    <li>Parent-child relationship</li>
+                    <li>Modal form interface</li>
+                </ul>
+                <a href="04-menu-management.html" class="btn-view">View Mockup →</a>
+            </div>
+
+            <!-- Screen 5: Role Management -->
+            <div class="wireframe-card" onclick="window.location.href='05-role-management.html'">
+                <div class="wireframe-number">5</div>
+                <h3>🔐 Role Management</h3>
+                <p>Role management dan access control configuration</p>
+                <ul class="features">
+                    <li>Role list dan statistics</li>
+                    <li>CRUD for roles</li>
+                    <li>Menu access management</li>
+                    <li>Granular permissions (CRUD)</li>
+                </ul>
+                <a href="05-role-management.html" class="btn-view">View Mockup →</a>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>✨ Key Features Demonstrated</h2>
+            <ul>
+                <li><strong>JWT Authentication Flow:</strong> Login → Role Selection (if multiple) → Dashboard</li>
+                <li><strong>Hierarchical Menu System:</strong> Multi-level menu dengan unlimited depth</li>
+                <li><strong>Role-Based Access Control:</strong> Different menus based on user role</li>
+                <li><strong>Menu Management:</strong> Create, read, update, delete menu dengan parent-child relationship</li>
+                <li><strong>Access Management:</strong> Assign menu permissions to roles (view, create, update, delete)</li>
+                <li><strong>Responsive Design:</strong> Clean, modern interface dengan gradient themes</li>
+            </ul>
+        </div>
+
+        <div class="info-section">
+            <h2>🛠️ Design & Technology</h2>
+            <p>
+                These wireframes are built with pure HTML, CSS, and vanilla JavaScript to ensure
+                maximum compatibility and easy viewing in any browser.
+            </p>
+            <div class="tech-stack">
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">Responsive Design</span>
+                <span class="tech-badge">Modern UI/UX</span>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>🎯 How to Use</h2>
+            <p>
+                1. Click on any wireframe card above to view the mockup<br>
+                2. Use the navigation bar at the bottom of each screen to move between screens<br>
+                3. Click buttons and interact with UI elements to see the flow<br>
+                4. Note: This is a visual mockup - data is not persisted
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 PT Data Integrasi Inovasi - Backend Developer Test</p>
+            <p style="margin-top: 8px;">Wireframe/Mockup for Employee Management System</p>
+        </div>
+    </div>
+</body>
+</html>

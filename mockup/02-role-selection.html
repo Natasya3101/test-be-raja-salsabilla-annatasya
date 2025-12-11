@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Role - Employee Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .user-info {
+            background: #f9fafb;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            border-left: 4px solid #667eea;
+        }
+
+        .user-info h3 {
+            font-size: 16px;
+            color: #374151;
+            margin-bottom: 4px;
+        }
+
+        .user-info p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .role-selection {
+            margin-bottom: 24px;
+        }
+
+        .role-selection h2 {
+            font-size: 16px;
+            color: #374151;
+            margin-bottom: 16px;
+        }
+
+        .role-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .role-card:hover {
+            border-color: #667eea;
+            background: #f9fafb;
+            transform: translateX(4px);
+        }
+
+        .role-card.selected {
+            border-color: #667eea;
+            background: #ede9fe;
+        }
+
+        .role-card input[type="radio"] {
+            margin-right: 16px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .role-info {
+            flex: 1;
+        }
+
+        .role-info h3 {
+            font-size: 16px;
+            color: #374151;
+            margin-bottom: 4px;
+        }
+
+        .role-info p {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navigation a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 10px;
+        }
+
+        .navigation a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>👥 Select Your Role</h1>
+            <p>You have multiple roles. Please select one to continue.</p>
+        </div>
+
+        <div class="user-info">
+            <h3>Multi Role User</h3>
+            <p>multirole@company.com</p>
+        </div>
+
+        <div class="role-selection">
+            <h2>Available Roles:</h2>
+
+            <div class="role-card" onclick="selectRole(this, 'manager')">
+                <input type="radio" name="role" value="manager" id="role-manager">
+                <div class="role-info">
+                    <h3>👔 Manager</h3>
+                    <p>Manager dengan akses menengah</p>
+                </div>
+            </div>
+
+            <div class="role-card" onclick="selectRole(this, 'staff')">
+                <input type="radio" name="role" value="staff" id="role-staff">
+                <div class="role-info">
+                    <h3>👤 Staff</h3>
+                    <p>Staff dengan akses terbatas</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" id="continueBtn" disabled onclick="continueToApp()">Continue to Dashboard</button>
+
+        <div class="back-link">
+            <a href="01-login.html">← Back to Login</a>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <a href="01-login.html">Login</a> |
+        <a href="02-role-selection.html">Role Selection</a> |
+        <a href="03-dashboard.html">Dashboard</a> |
+        <a href="04-menu-management.html">Menu Mgmt</a> |
+        <a href="05-role-management.html">Role Mgmt</a>
+    </div>
+
+    <script>
+        function selectRole(card, role) {
+            // Remove selected class from all cards
+            document.querySelectorAll('.role-card').forEach(c => {
+                c.classList.remove('selected');
+            });
+
+            // Add selected class to clicked card
+            card.classList.add('selected');
+
+            // Check the radio button
+            document.getElementById('role-' + role).checked = true;
+
+            // Enable continue button
+            document.getElementById('continueBtn').disabled = false;
+        }
+
+        function continueToApp() {
+            window.location.href = '03-dashboard.html';
+        }
+    </script>
+</body>
+</html>

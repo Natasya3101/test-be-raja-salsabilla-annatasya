@@ -1,0 +1,27 @@
+{
+  "name": "employee-management-backend",
+  "version": "1.0.0",
+  "description": "Backend API untuk Employee Login & Management Access System dengan JWT Authentication",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "migrate": "node database/migrations/run-migrations.js",
+    "seed": "node database/seeds/run-seeds.js"
+  },
+  "keywords": ["nodejs", "express", "postgresql", "jwt", "rbac"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
